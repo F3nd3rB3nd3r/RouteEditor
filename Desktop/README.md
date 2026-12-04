@@ -1,14 +1,14 @@
 # Driver SF Route Editor for Windows
 
-Open `DSFRouteEditor.exe` from the Release output folder. Keep the files in that folder together, including `RouteEditorRoads.dat`. The app uses the .NET 8 Desktop Runtime and can run with the game closed.
+Open `DSFRouteEditor.exe` from the Release output folder. Keep the files in that folder together, including `RouteEditorRoads.dat`. The app uses the .NET 10 Desktop Runtime and can run with the game closed.
 
-To build from source, run this from the LuaSF_new directory using the .NET 8 SDK or newer:
+To build from source, run this from the RouteEditor repository root using the .NET 10 SDK or newer:
 
 ```powershell
-dotnet build RouteEditor/Desktop/RouteEditor.Desktop.csproj -c Release
+dotnet build Desktop/RouteEditor.Desktop.csproj -c Release
 ```
 
-The executable is in `RouteEditor/Desktop/bin/Release/net8.0-windows`.
+The executable is in `Desktop/bin/Release/net10.0-windows`.
 
 ## City backdrop
 
