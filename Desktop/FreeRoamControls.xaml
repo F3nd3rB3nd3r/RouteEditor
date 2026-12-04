@@ -1,0 +1,17 @@
+<UserControl x:Class="DsfRouteEditor.FreeRoamControls"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock x:Name="FreeRoamHeading" Text="Free roam" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <WrapPanel>
+            <Button x:Name="TrafficButton" Content="Traffic" Click="TrafficClick" MinWidth="84"
+                    IsEnabled="False" Margin="0,0,6,4" Padding="8,4" ToolTipService.ShowOnDisabled="True"/>
+            <Button x:Name="HotspotsButton" Content="Events &amp; Garages" Click="HotspotsClick" MinWidth="144"
+                    IsEnabled="False" Margin="0,0,6,4" Padding="8,4" ToolTipService.ShowOnDisabled="True"/>
+            <Button x:Name="RefreshButton" Content="Check game" Click="RefreshClick"
+                    Margin="0,0,0,4" Padding="8,4"/>
+        </WrapPanel>
+        <TextBlock x:Name="FreeRoamStatus" TextWrapping="Wrap" Foreground="#F6BF8A"
+                   AutomationProperties.LiveSetting="Polite"/>
+    </StackPanel>
+</UserControl>

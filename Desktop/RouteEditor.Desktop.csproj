@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>DSFRouteEditor</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="PropNames.txt" LogicalName="PropNames.txt" />
+    <EmbeddedResource Include="../Common/UserLuaScripts/RouteEditorBridge.lua" LogicalName="RouteEditorBridge.lua" />
+    <EmbeddedResource Include="../Common/UserLuaScripts/RouteEditor.lua" LogicalName="RouteEditor.lua" />
+    <None Include="../Common/UserLuaScripts/RouteEditorRoads.dat" Link="RouteEditorRoads.dat" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

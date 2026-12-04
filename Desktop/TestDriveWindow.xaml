@@ -1,0 +1,50 @@
+<Window x:Class="DsfRouteEditor.TestDriveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DsfRouteEditor"
+        Title="Test Drive" Width="450" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        Background="#172334" Foreground="#E8EFF8" FontFamily="Segoe UI" FontSize="13"
+        ShowInTaskbar="False" ResizeMode="NoResize">
+    <Window.Resources>
+        <Style TargetType="Button"><Setter Property="Padding" Value="10,5"/></Style>
+        <Style TargetType="ComboBox"><Setter Property="MinHeight" Value="26"/></Style>
+    </Window.Resources>
+    <StackPanel Margin="16">
+        <TextBlock Text="Course"/>
+        <ComboBox x:Name="Course" Margin="0,3,0,9" DisplayMemberPath="Label" SelectionChanged="CourseChanged"
+                  AutomationProperties.Name="Course"/>
+        <TextBlock Text="Starting grid"/>
+        <ComboBox x:Name="Start" Margin="0,3,0,9" DisplayMemberPath="Label" AutomationProperties.Name="Starting grid"/>
+        <TextBlock Text="Grid preview mode"/>
+        <ComboBox x:Name="GridMode" Margin="0,3,0,3" SelectionChanged="GridModeChanged"
+                  AutomationProperties.Name="Grid preview mode"/>
+        <TextBlock x:Name="GridHint" Margin="0,0,0,7" Foreground="#A9C6DE" TextWrapping="Wrap"/>
+        <WrapPanel Margin="0,0,0,10">
+            <Button Content="Preview grid" Click="PreviewClick" Margin="0,0,6,0"/>
+            <Button Content="Hide grid" Click="HideClick"/>
+        </WrapPanel>
+        <DockPanel Margin="0,0,0,10">
+            <TextBox x:Name="Laps" DockPanel.Dock="Right" Width="48" Text="1" AutomationProperties.Name="Laps"/>
+            <TextBlock Text="Laps (1 for point-to-point)" VerticalAlignment="Center"/>
+        </DockPanel>
+        <TextBlock Text="Test car"/>
+        <DockPanel Margin="0,3,0,9">
+            <Button DockPanel.Dock="Right" Content="Refresh car list" Click="CarsClick" Margin="6,0,0,0"/>
+            <ComboBox x:Name="Car" DisplayMemberPath="Label" AutomationProperties.Name="Test car">
+                <ComboBox.ItemContainerStyle>
+                    <Style TargetType="ComboBoxItem"><Setter Property="IsEnabled" Value="{Binding Available}"/></Style>
+                </ComboBox.ItemContainerStyle>
+            </ComboBox>
+        </DockPanel>
+        <CheckBox x:Name="SpawnPlacements" Content="Spawn route props and scripted items" IsChecked="True"
+                  Foreground="#E8EFF8" Margin="0,0,0,10"/>
+        <local:FreeRoamControls x:Name="FreeRoam" Margin="0,0,0,10"/>
+        <WrapPanel Margin="0,0,0,7">
+            <Button Content="Start" Click="StartClick" Margin="0,0,6,0"/>
+            <Button Content="Stop" Click="StopClick"/>
+        </WrapPanel>
+        <TextBlock x:Name="StatusText" MinHeight="42" Foreground="#F6BF8A" TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite" Text="Load the game tools and start from a car or Shift in offline free drive."/>
+    </StackPanel>
+</Window>
+
